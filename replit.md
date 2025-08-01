@@ -1,8 +1,8 @@
-# QuizMaster - Interactive Learning Platform
+# Tamariki Quiz - Interactive Learning Platform
 
 ## Overview
 
-QuizMaster is a comprehensive quiz and learning management application built as a full-stack web application. The platform allows users to take interactive quizzes across different subjects (Mathematics, Science, English), track their progress, and manage their learning journey. The application features a modern React frontend with a Node.js/Express backend, utilizing in-memory storage for offline functionality. The app is designed as a mobile-first progressive web application with no login requirements and complete offline capability.
+Tamariki Quiz is a comprehensive quiz and learning management application built as a full-stack web application. The platform allows users to take interactive quizzes across different subjects (Mathematics, Science, English), track their progress, and manage their learning journey. The application features a modern React frontend with a Node.js/Express backend, utilizing in-memory storage for offline functionality. The app is designed as a mobile-first progressive web application with no login requirements and complete offline capability.
 
 ## User Preferences
 

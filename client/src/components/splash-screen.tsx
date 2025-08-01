@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Brain, Sparkles, Zap } from "lucide-react";
+import { Sparkles, Zap } from "lucide-react";
+import logoPath from "@assets/elevate_1754033663836.png";
 
 interface SplashScreenProps {
   onComplete: () => void;
@@ -50,8 +51,12 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
             <div className="absolute inset-0 bg-white/20 rounded-full blur-xl scale-150 animate-pulse" />
             
             {/* Main logo */}
-            <div className="relative w-24 h-24 mx-auto bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/20">
-              <Brain className="w-12 h-12 text-white" />
+            <div className="relative w-32 h-32 mx-auto">
+              <img 
+                src={logoPath} 
+                alt="Tamariki Quiz" 
+                className="w-full h-full object-contain"
+              />
               
               {/* Sparkle effects */}
               <Sparkles className="absolute -top-2 -right-2 w-6 h-6 text-yellow-300 animate-spin" style={{ animationDuration: '3s' }} />
@@ -63,7 +68,7 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
         {/* App name */}
         <div className={`mb-2 transition-all duration-1000 delay-300 ${showLogo ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
           <h1 className="text-4xl font-bold tracking-tight mb-2">
-            QuizMaster
+            Tamariki Quiz
           </h1>
           <p className="text-white/80 text-lg font-medium">
             Learn • Practice • Excel

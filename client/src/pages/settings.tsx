@@ -117,7 +117,7 @@ export default function SettingsPage() {
             <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
               <Settings className="w-8 h-8 text-white" />
             </div>
-            <h3 className="font-semibold text-lg mb-2">QuizMaster</h3>
+            <h3 className="font-semibold text-lg mb-2">Tamariki Quiz</h3>
             <p className="text-slate-500 dark:text-slate-400 text-sm mb-4">
               A modern, offline-first quiz application designed to make learning fun and accessible anywhere, anytime.
             </p>
