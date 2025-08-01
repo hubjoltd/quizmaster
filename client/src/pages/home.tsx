@@ -287,8 +287,8 @@ export default function Home() {
                 </div>
                 <div className="mt-4 flex items-center justify-between">
                   <div className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-green-300 rounded-full" />
-                    <span className="text-sm">{subject.completedChapters} completed</span>
+                    <div className="w-2 h-2 bg-blue-300 rounded-full" />
+                    <span className="text-sm">Ready to start</span>
                   </div>
                   <ArrowRight className="w-5 h-5" />
                 </div>
@@ -353,34 +353,17 @@ export default function Home() {
         {selectedSubject?.chapters.map((chapter, index) => (
           <Card
             key={chapter.id}
-            className={cn(
-              "cursor-pointer transition-colors",
-              chapter.isCompleted
-                ? "hover:bg-slate-50 dark:hover:bg-slate-700"
-                : index === 0 || selectedSubject.chapters[index - 1]?.isCompleted
-                ? "hover:bg-slate-50 dark:hover:bg-slate-700"
-                : "opacity-50 cursor-not-allowed"
-            )}
-            onClick={() => {
-              if (chapter.isCompleted || index === 0 || selectedSubject.chapters[index - 1]?.isCompleted) {
-                handleChapterSelect(chapter);
-              }
-            }}
+            className="cursor-pointer transition-colors hover:bg-slate-50 dark:hover:bg-slate-700"
+            onClick={() => handleChapterSelect(chapter)}
           >
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">
                   <div className={cn(
-                    "w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold",
-                    chapter.isCompleted
-                      ? getSubjectGradient(selectedSubject.id).replace("bg-gradient-to-r", "bg-gradient-to-r")
-                      : index === 0 || selectedSubject.chapters[index - 1]?.isCompleted
-                      ? getSubjectGradient(selectedSubject.id).replace("bg-gradient-to-r", "bg-gradient-to-r")
-                      : "bg-slate-200 dark:bg-slate-600 text-slate-600 dark:text-slate-400"
+                    "w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold bg-gradient-to-r",
+                    getSubjectGradient(selectedSubject.id)
                   )}>
-                    {chapter.isCompleted ? <Check className="w-6 h-6" /> : 
-                     index === 0 || selectedSubject.chapters[index - 1]?.isCompleted ? index + 1 : 
-                     <Lock className="w-6 h-6" />}
+                    {chapter.isCompleted ? <Check className="w-6 h-6" /> : index + 1}
                   </div>
                   <div>
                     <h4 className="font-semibold">{chapter.name}</h4>
@@ -396,7 +379,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="text-right">
-                  {chapter.isCompleted && (
+                  {chapter.isCompleted && chapter.bestScore && (
                     <>
                       <div className="w-8 h-8 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mb-2">
                         <Check className="w-4 h-4 text-green-600 dark:text-green-400" />
@@ -406,14 +389,9 @@ export default function Home() {
                       </div>
                     </>
                   )}
-                  {!chapter.isCompleted && (index === 0 || selectedSubject.chapters[index - 1]?.isCompleted) && (
-                    <div className="w-8 h-8 bg-yellow-100 dark:bg-yellow-900 rounded-full flex items-center justify-center mb-2">
-                      <Star className="w-4 h-4 text-yellow-600 dark:text-yellow-400" />
-                    </div>
-                  )}
-                  {!chapter.isCompleted && index > 0 && !selectedSubject.chapters[index - 1]?.isCompleted && (
-                    <div className="w-8 h-8 bg-slate-100 dark:bg-slate-700 rounded-full flex items-center justify-center mb-2">
-                      <Lock className="w-4 h-4 text-slate-400 dark:text-slate-500" />
+                  {!chapter.isCompleted && (
+                    <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-2">
+                      <Star className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     </div>
                   )}
                 </div>

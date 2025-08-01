@@ -39,15 +39,14 @@ export class MemStorage implements IStorage {
         icon: "calculator",
         color: "blue",
         totalChapters: 12,
-        completedChapters: 3,
+        completedChapters: 0,
         chapters: [
           {
             id: "math-1",
             name: "Basic Algebra",
             description: "Linear equations and expressions",
             estimatedTime: 15,
-            isCompleted: true,
-            bestScore: 92,
+            isCompleted: false,
             questions: [
               {
                 id: "math-1-1",
@@ -126,15 +125,14 @@ export class MemStorage implements IStorage {
         icon: "flask",
         color: "green",
         totalChapters: 15,
-        completedChapters: 5,
+        completedChapters: 0,
         chapters: [
           {
             id: "science-1",
             name: "Basic Physics",
             description: "Motion and forces",
             estimatedTime: 18,
-            isCompleted: true,
-            bestScore: 88,
+            isCompleted: false,
             questions: [
               {
                 id: "science-1-1",
@@ -157,15 +155,14 @@ export class MemStorage implements IStorage {
         icon: "book",
         color: "purple",
         totalChapters: 10,
-        completedChapters: 2,
+        completedChapters: 0,
         chapters: [
           {
             id: "english-1",
             name: "Grammar Basics",
             description: "Parts of speech and sentence structure",
             estimatedTime: 12,
-            isCompleted: true,
-            bestScore: 85,
+            isCompleted: false,
             questions: [
               {
                 id: "english-1-1",
