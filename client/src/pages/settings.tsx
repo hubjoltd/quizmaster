@@ -92,25 +92,7 @@ export default function SettingsPage() {
         </Card>
 
         {/* Support */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center space-x-2 text-lg">
-              <HelpCircle className="w-5 h-5 text-purple-500" />
-              <span>Support</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <Button variant="ghost" className="w-full justify-start" size="lg">
-              <HelpCircle className="w-5 h-5 mr-3" />
-              Help & FAQ
-            </Button>
-            
-            <Button variant="ghost" className="w-full justify-start" size="lg">
-              <Mail className="w-5 h-5 mr-3" />
-              Contact Support
-            </Button>
-          </CardContent>
-        </Card>
+       
 
         {/* About */}
         <Card>
