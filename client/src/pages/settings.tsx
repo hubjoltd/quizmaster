@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useTheme } from "@/hooks/use-theme";
+import logoPath from "@assets/elevate_1754033663836.png";
 
 export default function SettingsPage() {
   const { theme, toggleTheme } = useTheme();
@@ -114,8 +115,12 @@ export default function SettingsPage() {
         {/* About */}
         <Card>
           <CardContent className="p-6 text-center">
-            <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Settings className="w-8 h-8 text-white" />
+            <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+              <img 
+                src={logoPath} 
+                alt="Tamariki Quiz" 
+                className="w-16 h-16 object-contain"
+              />
             </div>
             <h3 className="font-semibold text-lg mb-2">Tamariki Quiz</h3>
             <p className="text-slate-500 dark:text-slate-400 text-sm mb-4">

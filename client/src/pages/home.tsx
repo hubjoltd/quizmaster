@@ -33,6 +33,7 @@ import { useTheme } from "@/hooks/use-theme";
 import { queryClient } from "@/lib/queryClient";
 import { cn } from "@/lib/utils";
 import { addBookmark, isBookmarked } from "@/utils/bookmark";
+import logoPath from "@assets/elevate_1754033663836.png";
 import type { Subject, Chapter, QuizSession, Question, UserProgress } from "@shared/schema";
 
 type AppScreen = "subjects" | "chapters" | "quiz" | "results";
@@ -230,11 +231,15 @@ export default function Home() {
     <header className="bg-white dark:bg-slate-800 shadow-sm border-b border-slate-200 dark:border-slate-700 px-4 py-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
-            <Trophy className="w-5 h-5 text-white" />
+          <div className="w-10 h-10 rounded-full flex items-center justify-center">
+            <img 
+              src={logoPath} 
+              alt="Tamariki Quiz" 
+              className="w-10 h-10 object-contain"
+            />
           </div>
           <div>
-            <h1 className="text-xl font-bold">QuizMaster</h1>
+            <h1 className="text-xl font-bold">Tamariki Quiz</h1>
             <p className="text-sm text-slate-500 dark:text-slate-400">
               {currentScreen === "subjects" && "Choose Subject"}
               {currentScreen === "chapters" && selectedSubject?.name}
