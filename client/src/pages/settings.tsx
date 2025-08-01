@@ -1,4 +1,4 @@
-import { Settings, Moon, Sun, Smartphone, Info, HelpCircle, Mail, Star } from "lucide-react";
+import { Settings, Moon, Sun, Smartphone, Info, HelpCircle, Mail } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -86,22 +86,7 @@ export default function SettingsPage() {
               <Badge variant="secondary">{appVersion}</Badge>
             </div>
 
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center">
-                  <Star className="w-5 h-5 text-green-600 dark:text-green-400" />
-                </div>
-                <div>
-                  <div className="font-medium">Rate QuizMaster</div>
-                  <div className="text-sm text-slate-500 dark:text-slate-400">
-                    Help us improve the app
-                  </div>
-                </div>
-              </div>
-              <Button variant="outline" size="sm">
-                Rate App
-              </Button>
-            </div>
+
           </CardContent>
         </Card>
 
