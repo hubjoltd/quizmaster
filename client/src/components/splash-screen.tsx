@@ -1,39 +1,103 @@
 import { useEffect, useState } from "react";
-import { GraduationCap } from "lucide-react";
+import { Brain, Sparkles, Zap } from "lucide-react";
 
 interface SplashScreenProps {
   onComplete: () => void;
 }
 
-export function SplashScreen({ onComplete }: SplashScreenProps) {
-  const [isVisible, setIsVisible] = useState(true);
+export default function SplashScreen({ onComplete }: SplashScreenProps) {
+  const [progress, setProgress] = useState(0);
+  const [showLogo, setShowLogo] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsVisible(false);
-      setTimeout(onComplete, 300); // Wait for fade out animation
-    }, 2000);
+    // Show logo after brief delay
+    const logoTimer = setTimeout(() => setShowLogo(true), 300);
 
-    return () => clearTimeout(timer);
+    // Progress animation
+    const progressTimer = setInterval(() => {
+      setProgress(prev => {
+        if (prev >= 100) {
+          clearInterval(progressTimer);
+          setTimeout(onComplete, 500);
+          return 100;
+        }
+        return prev + 2;
+      });
+    }, 30);
+
+    return () => {
+      clearTimeout(logoTimer);
+      clearInterval(progressTimer);
+    };
   }, [onComplete]);
 
-  if (!isVisible) {
-    return (
-      <div className="fixed inset-0 bg-gradient-to-br from-blue-500 via-purple-600 to-purple-700 flex items-center justify-center z-50 animate-fade-out opacity-0 transition-opacity duration-300" />
-    );
-  }
-
   return (
-    <div className="fixed inset-0 bg-gradient-to-br from-blue-500 via-purple-600 to-purple-700 flex items-center justify-center z-50">
-      <div className="text-center animate-fade-in">
-        <div className="w-24 h-24 mx-auto mb-6 bg-white rounded-full flex items-center justify-center shadow-2xl animate-bounce-subtle">
-          <GraduationCap className="w-12 h-12 text-blue-500" />
+    <div className="fixed inset-0 z-50 bg-gradient-to-br from-red-500 via-pink-500 to-purple-600 flex items-center justify-center">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute -top-10 -left-10 w-40 h-40 bg-white/10 rounded-full animate-pulse" />
+        <div className="absolute top-1/4 right-10 w-20 h-20 bg-white/20 rounded-full animate-bounce" style={{ animationDelay: '0.5s' }} />
+        <div className="absolute bottom-1/4 left-1/4 w-32 h-32 bg-white/15 rounded-full animate-pulse" style={{ animationDelay: '1s' }} />
+        <div className="absolute top-1/2 right-1/4 w-16 h-16 bg-white/25 rounded-full animate-bounce" style={{ animationDelay: '1.5s' }} />
+      </div>
+
+      {/* Main content */}
+      <div className="text-center text-white relative z-10">
+        {/* Logo container */}
+        <div className={`mb-8 transition-all duration-1000 ${showLogo ? 'scale-100 opacity-100' : 'scale-75 opacity-0'}`}>
+          <div className="relative">
+            {/* Glowing background */}
+            <div className="absolute inset-0 bg-white/20 rounded-full blur-xl scale-150 animate-pulse" />
+            
+            {/* Main logo */}
+            <div className="relative w-24 h-24 mx-auto bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/20">
+              <Brain className="w-12 h-12 text-white" />
+              
+              {/* Sparkle effects */}
+              <Sparkles className="absolute -top-2 -right-2 w-6 h-6 text-yellow-300 animate-spin" style={{ animationDuration: '3s' }} />
+              <Zap className="absolute -bottom-2 -left-2 w-5 h-5 text-blue-300 animate-pulse" />
+            </div>
+          </div>
         </div>
-        <h1 className="text-4xl font-bold text-white mb-2">QuizMaster</h1>
-        <p className="text-purple-100 text-lg">Learn Anywhere, Anytime</p>
-        <div className="mt-8">
-          <div className="w-12 h-1 bg-white rounded-full mx-auto animate-pulse" />
+
+        {/* App name */}
+        <div className={`mb-2 transition-all duration-1000 delay-300 ${showLogo ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
+          <h1 className="text-4xl font-bold tracking-tight mb-2">
+            QuizMaster
+          </h1>
+          <p className="text-white/80 text-lg font-medium">
+            Learn • Practice • Excel
+          </p>
         </div>
+
+        {/* Progress bar */}
+        <div className={`mt-12 w-64 mx-auto transition-all duration-1000 delay-500 ${showLogo ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
+          <div className="h-1 bg-white/20 rounded-full overflow-hidden">
+            <div 
+              className="h-full bg-gradient-to-r from-white to-yellow-300 rounded-full transition-all duration-300 ease-out"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          <p className="text-white/60 text-sm mt-3 font-medium">
+            Loading your learning experience...
+          </p>
+        </div>
+      </div>
+
+      {/* Floating particles */}
+      <div className="absolute inset-0 pointer-events-none">
+        {[...Array(6)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute w-2 h-2 bg-white/30 rounded-full animate-float"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 3}s`,
+              animationDuration: `${3 + Math.random() * 2}s`
+            }}
+          />
+        ))}
       </div>
     </div>
   );

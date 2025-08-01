@@ -4,7 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
-import { SplashScreen } from "@/components/splash-screen";
+import SplashScreen from "@/components/splash-screen";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import Home from "@/pages/home";
 import ProgressPage from "@/pages/progress";

@@ -42,12 +42,13 @@ Design preferences: Trendy, animated UI elements with realistic data display.
 
 ### Core Features Architecture
 - **Quiz System**: Multi-type questions (multiple choice, true/false, fill-in-blank) with scoring
-- **Progress Tracking**: Comprehensive user progress analytics and subject-specific metrics
-- **Subject Management**: Hierarchical content organization (subjects > chapters > questions)
+- **Progress Tracking**: Comprehensive user progress analytics starting from zero (no fake data)
+- **Subject Management**: Hierarchical content organization (subjects > chapters > questions) with accurate chapter counts
 - **Session Management**: Persistent quiz sessions with state restoration capabilities
-- **Real-time Feedback**: Immediate answer validation and explanations
+- **Real-time Feedback**: Immediate answer validation and explanations in Practice mode only
+- **Bookmarking System**: Working bookmark functionality for saving questions with local storage
 - **Multi-Screen Navigation**: Progress tracking, saved questions, and settings screens
-- **Splash Screen**: Animated loading screen with brand identity
+- **Airtel-Style Splash Screen**: Trendy animated loading screen with gradient background and floating particles
 - **Bottom Navigation**: Trendy animated navigation bar with smooth transitions
 - **Offline Functionality**: Complete offline operation with no login requirements
 

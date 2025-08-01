@@ -13,7 +13,7 @@ import {
   Star, 
   Flag, 
   Eye,
-  Share,
+
   RotateCcw,
   Moon,
   Sun,
@@ -256,10 +256,7 @@ export default function Home() {
               <Moon className="w-5 h-5 text-slate-600" />
             )}
           </Button>
-          <div className="flex items-center space-x-2 bg-slate-100 dark:bg-slate-700 rounded-full px-3 py-2">
-            <Trophy className="w-4 h-4 text-yellow-500" />
-            <span className="text-sm font-medium">Quiz</span>
-          </div>
+
         </div>
       </div>
     </header>
@@ -745,16 +742,7 @@ export default function Home() {
             Retake Quiz
           </Button>
 
-          <div className="grid grid-cols-2 gap-3">
-            <Button variant="outline" className="h-12">
-              <Eye className="w-5 h-5 mr-2" />
-              Review
-            </Button>
-            <Button variant="outline" className="h-12">
-              <Share className="w-5 h-5 mr-2" />
-              Share
-            </Button>
-          </div>
+
 
           <Button
             variant="ghost"

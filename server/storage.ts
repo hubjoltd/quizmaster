@@ -38,7 +38,7 @@ export class MemStorage implements IStorage {
         description: "Algebra, Geometry, Calculus",
         icon: "calculator",
         color: "blue",
-        totalChapters: 12,
+        totalChapters: 3,
         completedChapters: 0,
         chapters: [
           {
@@ -124,7 +124,7 @@ export class MemStorage implements IStorage {
         description: "Physics, Chemistry, Biology",
         icon: "flask",
         color: "green",
-        totalChapters: 15,
+        totalChapters: 1,
         completedChapters: 0,
         chapters: [
           {
@@ -154,7 +154,7 @@ export class MemStorage implements IStorage {
         description: "Grammar, Literature, Writing",
         icon: "book",
         color: "purple",
-        totalChapters: 10,
+        totalChapters: 1,
         completedChapters: 0,
         chapters: [
           {
