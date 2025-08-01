@@ -298,34 +298,7 @@ export default function Home() {
         })}
       </div>
 
-      <div className="mt-8 grid grid-cols-2 gap-4">
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center">
-                <Check className="w-5 h-5 text-green-600 dark:text-green-400" />
-              </div>
-              <div>
-                <div className="text-2xl font-bold">{userProgress?.totalQuizzesTaken || 0}</div>
-                <div className="text-sm text-slate-500 dark:text-slate-400">Quizzes Taken</div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-yellow-100 dark:bg-yellow-900 rounded-lg flex items-center justify-center">
-                <Star className="w-5 h-5 text-yellow-600 dark:text-yellow-400" />
-              </div>
-              <div>
-                <div className="text-2xl font-bold">{userProgress?.averageScore || 0}%</div>
-                <div className="text-sm text-slate-500 dark:text-slate-400">Avg. Score</div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+
     </section>
   );
 

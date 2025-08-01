@@ -2,11 +2,12 @@
 
 ## Overview
 
-QuizMaster is a comprehensive quiz and learning management application built as a full-stack web application. The platform allows users to take interactive quizzes across different subjects (Mathematics, Science, English), track their progress, and manage their learning journey. The application features a modern React frontend with a Node.js/Express backend, utilizing PostgreSQL for data persistence through Drizzle ORM.
+QuizMaster is a comprehensive quiz and learning management application built as a full-stack web application. The platform allows users to take interactive quizzes across different subjects (Mathematics, Science, English), track their progress, and manage their learning journey. The application features a modern React frontend with a Node.js/Express backend, utilizing in-memory storage for offline functionality. The app is designed as a mobile-first progressive web application with no login requirements and complete offline capability.
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Design preferences: Trendy, animated UI elements with realistic data display.
 
 ## System Architecture
 
@@ -45,6 +46,10 @@ Preferred communication style: Simple, everyday language.
 - **Subject Management**: Hierarchical content organization (subjects > chapters > questions)
 - **Session Management**: Persistent quiz sessions with state restoration capabilities
 - **Real-time Feedback**: Immediate answer validation and explanations
+- **Multi-Screen Navigation**: Progress tracking, saved questions, and settings screens
+- **Splash Screen**: Animated loading screen with brand identity
+- **Bottom Navigation**: Trendy animated navigation bar with smooth transitions
+- **Offline Functionality**: Complete offline operation with no login requirements
 
 ## External Dependencies
 
