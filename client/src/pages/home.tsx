@@ -19,7 +19,8 @@ import {
   Sun,
   CheckCircle2,
   Lock,
-  Edit
+  Edit,
+  Bookmark
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -31,6 +32,7 @@ import { Badge } from "@/components/ui/badge";
 import { useTheme } from "@/hooks/use-theme";
 import { queryClient } from "@/lib/queryClient";
 import { cn } from "@/lib/utils";
+import { addBookmark, isBookmarked } from "@/utils/bookmark";
 import type { Subject, Chapter, QuizSession, Question, UserProgress } from "@shared/schema";
 
 type AppScreen = "subjects" | "chapters" | "quiz" | "results";
@@ -191,6 +193,21 @@ export default function Home() {
     }
   };
 
+  const handleBookmarkQuestion = (question: Question) => {
+    if (!selectedSubject || !selectedChapter) return;
+    
+    addBookmark({
+      id: question.id,
+      question: question.question,
+      answer: question.correctAnswer,
+      subject: selectedSubject.name,
+      chapter: selectedChapter.name,
+      type: question.type,
+      difficulty: question.difficulty,
+      savedAt: Date.now()
+    });
+  };
+
   const getSubjectIcon = (subjectId: string) => {
     switch (subjectId) {
       case "math": return Calculator;
@@ -241,7 +258,7 @@ export default function Home() {
           </Button>
           <div className="flex items-center space-x-2 bg-slate-100 dark:bg-slate-700 rounded-full px-3 py-2">
             <Trophy className="w-4 h-4 text-yellow-500" />
-            <span className="text-sm font-medium">{userProgress?.totalScore || 0}</span>
+            <span className="text-sm font-medium">Quiz</span>
           </div>
         </div>
       </div>
@@ -430,8 +447,21 @@ export default function Home() {
               </div>
               <div className="text-lg font-semibold">{selectedChapter?.name}</div>
             </div>
-            <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
-              <Clock className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <div className="flex items-center space-x-2">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => handleBookmarkQuestion(currentQuestion)}
+                className={cn(
+                  "w-10 h-10 rounded-full",
+                  isBookmarked(currentQuestion.id) ? "text-blue-500 bg-blue-100 dark:bg-blue-900" : "text-slate-400"
+                )}
+              >
+                <Bookmark className={cn("w-5 h-5", isBookmarked(currentQuestion.id) && "fill-current")} />
+              </Button>
+              <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
+                <Clock className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+              </div>
             </div>
           </div>
           <Progress value={progress} className="w-full" />

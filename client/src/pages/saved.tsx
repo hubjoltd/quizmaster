@@ -1,38 +1,25 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Bookmark, Search, Filter, BookOpen, Clock, Star, Trash2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-
-// Mock saved items for demonstration - in real app this would come from localStorage or backend
-const savedItems = [
-  {
-    id: "math-1-1",
-    question: "Solve for x: 2x + 5 = 13",
-    answer: "x = 4",
-    subject: "Mathematics",
-    chapter: "Basic Algebra",
-    type: "multiple_choice",
-    difficulty: "easy",
-    savedAt: Date.now() - 86400000, // 1 day ago
-  },
-  {
-    id: "science-1-1", 
-    question: "What is the unit of force in the SI system?",
-    answer: "Newton",
-    subject: "Science",
-    chapter: "Basic Physics",
-    type: "multiple_choice",
-    difficulty: "easy",
-    savedAt: Date.now() - 172800000, // 2 days ago
-  },
-];
+import { getBookmarkedQuestions, removeBookmark, type BookmarkedQuestion } from "@/utils/bookmark";
 
 export default function SavedPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("all");
+  const [savedItems, setSavedItems] = useState<BookmarkedQuestion[]>([]);
+
+  useEffect(() => {
+    setSavedItems(getBookmarkedQuestions());
+  }, []);
+
+  const handleRemoveBookmark = (questionId: string) => {
+    removeBookmark(questionId);
+    setSavedItems(getBookmarkedQuestions());
+  };
 
   const filteredItems = savedItems.filter(item => {
     const matchesSearch = item.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -208,6 +195,7 @@ export default function SavedPage() {
                         variant="ghost"
                         size="icon"
                         className="w-8 h-8 text-slate-400 hover:text-red-500"
+                        onClick={() => handleRemoveBookmark(item.id)}
                       >
                         <Trash2 className="w-4 h-4" />
                       </Button>

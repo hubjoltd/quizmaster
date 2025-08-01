@@ -1,15 +1,11 @@
-import { useState } from "react";
-import { Settings, Moon, Sun, Bell, Volume2, VolumeX, Smartphone, Info, HelpCircle, Mail, Star } from "lucide-react";
+import { Settings, Moon, Sun, Smartphone, Info, HelpCircle, Mail, Star } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useTheme } from "@/hooks/use-theme";
 
 export default function SettingsPage() {
   const { theme, toggleTheme } = useTheme();
-  const [notifications, setNotifications] = useState(true);
-  const [soundEffects, setSoundEffects] = useState(true);
 
   const appVersion = "1.0.0";
 
@@ -53,64 +49,18 @@ export default function SettingsPage() {
                   </div>
                 </div>
               </div>
-              <Switch
-                checked={theme === "dark"}
-                onCheckedChange={toggleTheme}
-              />
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={toggleTheme}
+              >
+                {theme === "dark" ? "Light" : "Dark"}
+              </Button>
             </div>
           </CardContent>
         </Card>
 
-        {/* Notifications & Sound */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center space-x-2 text-lg">
-              <Bell className="w-5 h-5 text-green-500" />
-              <span>Notifications & Sound</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center">
-                  <Bell className="w-5 h-5 text-green-600 dark:text-green-400" />
-                </div>
-                <div>
-                  <div className="font-medium">Push Notifications</div>
-                  <div className="text-sm text-slate-500 dark:text-slate-400">
-                    Get notified about your progress
-                  </div>
-                </div>
-              </div>
-              <Switch
-                checked={notifications}
-                onCheckedChange={setNotifications}
-              />
-            </div>
 
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center">
-                  {soundEffects ? (
-                    <Volume2 className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-                  ) : (
-                    <VolumeX className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-                  )}
-                </div>
-                <div>
-                  <div className="font-medium">Sound Effects</div>
-                  <div className="text-sm text-slate-500 dark:text-slate-400">
-                    Enable audio feedback during quizzes
-                  </div>
-                </div>
-              </div>
-              <Switch
-                checked={soundEffects}
-                onCheckedChange={setSoundEffects}
-              />
-            </div>
-          </CardContent>
-        </Card>
 
         {/* App Info */}
         <Card>
