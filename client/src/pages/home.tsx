@@ -18,7 +18,8 @@ import {
   Moon,
   Sun,
   CheckCircle2,
-  Lock
+  Lock,
+  Edit
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -48,7 +49,7 @@ export default function Home() {
   const [startTime, setStartTime] = useState<number>(0);
 
   // Queries
-  const { data: subjects = [], isLoading: subjectsLoading } = useQuery({
+  const { data: subjects = [], isLoading: subjectsLoading } = useQuery<Subject[]>({
     queryKey: ["/api/subjects"],
   });
 
